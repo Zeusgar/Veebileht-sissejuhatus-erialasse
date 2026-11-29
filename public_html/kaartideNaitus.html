@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index_style.css">
+    <title>Kaartide näitus</title>
+    <style>
+        main {
+            max-width: 1400px;
+            width: 100%;
+            overflow: visible;
+        }
+        .g-juhis {
+            text-align: center;
+            margin: 10px 0 20px;
+        }
+        .g-galerii {
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px;
+            background: #ffffff;
+            box-sizing: border-box;
+        }
+        .g-rida {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 40px 24px;
+            margin-bottom: 48px;
+        }
+        .g-kaart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .g-nimi {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .g-pdf {
+            border: 0;
+            display: block;
+            pointer-events: none;
+        }
+        .g-pdf.g-rohtne {
+            width: 420px;
+            height: 297px;
+        }
+        .g-pdf.g-poore {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 297px;
+            height: 420px;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+
+        .g-okno {
+            position: relative;
+            width: 420px;
+            height: 297px;
+        }
+        .g-tick {
+            display: none;
+        }
+        .g-ava {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: pointer;
+        }
+        .g-tick:checked ~ .g-ava {
+            position: fixed;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+        }
+        .g-tick:checked ~ .g-ava::after {
+            content: "✕";
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: white;
+            font-size: 2rem;
+        }
+        .g-tick:checked ~ .g-pdf {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1001;
+            height: auto;
+            background: white;
+        }
+        .g-tick:checked ~ .g-pdf.g-rohtne {
+            width: min(90vw, 127vh);
+            aspect-ratio: 297 / 210;
+        }
+        .g-tick:checked ~ .g-pdf.g-poore {
+            width: min(90vh, 63vw);
+            aspect-ratio: 210 / 297;
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kaartide näitus</h1>
+    </header>
+
+    <main>
+        <p class="g-juhis">Siin on kõik meie olemasolevad kaardid</p>
+
+        <div class="g-galerii">
+
+            <div class="g-rida">
+                <div class="g-kaart">
+                    <div class="g-nimi">Vana pärgament</div>
+                    <div class="g-okno">
+                        <input type="checkbox" class="g-tick" id="k1">
+                        <label class="g-ava" for="k1"></label>
+                        <iframe class="g-pdf g-rohtne" loading="lazy" src="Kaardid/design.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"></iframe>
+                    </div>
+                </div>
+                <div class="g-kaart">
+                    <div class="g-nimi">Lillekaart</div>
+                    <div class="g-okno">
+                        <input type="checkbox" class="g-tick" id="k2">
+                        <label class="g-ava" for="k2"></label>
+                        <iframe class="g-pdf g-rohtne" loading="lazy" src="Kaardid/lilleline.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="g-rida">
+                <div class="g-kaart">
+                    <div class="g-nimi">Jõulukaart</div>
+                    <div class="g-okno">
+                        <input type="checkbox" class="g-tick" id="k3">
+                        <label class="g-ava" for="k3"></label>
+                        <iframe class="g-pdf g-poore" loading="lazy" src="Kaardid/joulud.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"></iframe>
+                    </div>
+                </div>
+                <div class="g-kaart">
+                    <div class="g-nimi">Kaaremuster</div>
+                    <div class="g-okno">
+                        <input type="checkbox" class="g-tick" id="k4">
+                        <label class="g-ava" for="k4"></label>
+                        <iframe class="g-pdf g-poore" loading="lazy" src="Kaardid/kaared.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"></iframe>
+                    </div>
+                </div>
+                <div class="g-kaart">
+                    <div class="g-nimi">Sünnipäev</div>
+                    <div class="g-okno">
+                        <input type="checkbox" class="g-tick" id="k5">
+                        <label class="g-ava" for="k5"></label>
+                        <iframe class="g-pdf g-poore" loading="lazy" src="Kaardid/ohupallid.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="g-rida">
+                <div class="g-kaart">
+                    <div class="g-nimi">Tume raam</div>
+                    <div class="g-okno">
+                        <input type="checkbox" class="g-tick" id="k6">
+                        <label class="g-ava" for="k6"></label>
+                        <iframe class="g-pdf g-poore" loading="lazy" src="Kaardid/raam.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"></iframe>
+                    </div>
+                </div>
+                <div class="g-kaart">
+                    <div class="g-nimi">Lihtne raam</div>
+                    <div class="g-okno">
+                        <input type="checkbox" class="g-tick" id="k7">
+                        <label class="g-ava" for="k7"></label>
+                        <iframe class="g-pdf g-poore" loading="lazy" src="Kaardid/raam2.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"></iframe>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

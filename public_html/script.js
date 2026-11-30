@@ -4,7 +4,7 @@
 
 // failid mis kaardid salvestavad
 // kõigepealt proovib pythonit, kui see ei tööta siis php-d
-const SERVERI_FAILID = ["cgi-bin/kaardid.py", "cgi-bin/kaardid.php"];
+const SERVERI_FAILID = ["cgi-bin/kaardid.py", "cgi-bin/kaardid.cgi", "cgi-bin/kaardid.php"];
 let toimivFail = null;
 
 // kõik kaardid mis meil on

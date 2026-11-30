@@ -1,6 +1,4 @@
-/* Ainult olemasolevadKaardid.html */
-
-/* Laiem sisuala kui avalehel, et kaardid mahuksid mitmes veerus */
+/* laiem leht */
 main {
     max-width: 1100px;
 }
@@ -11,7 +9,7 @@ main {
     color: var(--hall);
 }
 
-/* Valge kast, mille sees on kaardid (sama stiil mis avalehe vormikastidel) */
+/* valge kast */
 .valge-kast {
     background: var(--pind);
     border: 1px solid var(--joon);
@@ -20,7 +18,7 @@ main {
     padding: 1.5rem;
 }
 
-/* Olemasolevate kaartide galerii */
+/* kaardid */
 .kaardi-galerii {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -32,7 +30,7 @@ main {
     max-width: none;
 }
 
-/* Kaart tõuseb hiirega peale minnes veidi üles */
+/* hiirega peale minnes */
 .kaardi-galerii .kaart {
     transition: transform 0.2s, box-shadow 0.2s;
 }

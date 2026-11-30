@@ -1,5 +1,3 @@
-/* Ainult kaartideNaitus.html (kaartide galerii) */
-
 main {
     max-width: 1400px;
     width: 100%;
@@ -10,7 +8,7 @@ main {
     margin: 0 0 1.25rem;
     color: var(--hall);
 }
-/* Valge kast ümarate nurkadega (sama stiil mis avalehe vormikastidel) */
+/* valge kast */
 .g-galerii {
     width: 100%;
     margin: 0 auto;
@@ -64,8 +62,7 @@ main {
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
     transition: box-shadow 0.2s;
 }
-/* Hiirega peale minnes vari tugevneb. (transform'i ei kasuta, sest see
-   rikuks suurendatud kaardi position: fixed paigutuse.) */
+/* hiirega peale minnes */
 .g-okno:hover {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }

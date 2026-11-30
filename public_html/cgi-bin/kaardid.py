@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
-# Kaartide salvestamine ja lugemine serveri poolel (CGI skript).
-#   GET  -> tagastab kõik salvestatud kaardid JSON-ina (uuemad eespool)
-#   POST -> saab JSON-i ühe kaardi andmetega, kontrollib need üle ja salvestab.
-#           Kui kaasas on olemasoleva kaardi "id", siis kirjutatakse see kaart üle
-#           (nt kui kasutaja vajutab „Proovi teist stiili“).
-# Andmed hoitakse failis public_html/andmed/kaardid.json.
+# salvestab kaardid ja annab need tagasi
+# kaardid on andmed/kaardid.json failis
 
 import json
 import os
@@ -15,13 +11,13 @@ from pathlib import Path
 
 ANDMEFAIL = Path(__file__).resolve().parent.parent / "andmed" / "kaardid.json"
 
-# Lubatud stiilid = kaartide failinimed kaustas Kaardid/
+# kaardi stiilid
 STIILID = {"design", "lilleline", "joulud", "kaared", "ohupallid", "raam", "raam2"}
 
-# Kohustuslikud väljad (samad, mis index.html vormis on tärniga)
+# väljad mis peavad olema täidetud
 KOHUSTUSLIKUD = ["yritus", "asukoht", "aeg", "kutsutu", "korraldaja"]
 
-# Kõik väljad, mida kaardil hoiame, ja nende maksimaalne pikkus
+# kõik väljad ja max pikkus
 VALJAD = {
     "yritus": 100,
     "asukoht": 150,
@@ -55,8 +51,6 @@ def loe_kaardid():
 
 def salvesta_kaardid(kaardid):
     ANDMEFAIL.parent.mkdir(parents=True, exist_ok=True)
-    # Kirjutame esmalt ajutisse faili ja siis asendame, et pooleli jäänud
-    # kirjutamine ei rikuks olemasolevat faili.
     ajutine = ANDMEFAIL.with_suffix(".tmp")
     with open(ajutine, "w", encoding="utf-8") as f:
         json.dump(kaardid, f, ensure_ascii=False, indent=2)
@@ -116,7 +110,7 @@ def main():
 
     kaardid = loe_kaardid()
 
-    # Olemasoleva kaardi uuendamine
+    # vana kaardi muutmine
     vana_id = sisend.get("id")
     for i, olemasolev in enumerate(kaardid):
         if vana_id and olemasolev.get("id") == vana_id:
@@ -125,7 +119,7 @@ def main():
             kaardid[i] = kaart
             break
     else:
-        # Uus kaart
+        # uus kaart
         kaart["id"] = uuid.uuid4().hex
         kaart["loodud"] = datetime.now().isoformat(timespec="seconds")
         kaardid.append(kaart)

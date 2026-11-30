@@ -1,5 +1,3 @@
-/* Ainult index.html (kutse loomise vorm) */
-
 .juhis {
     color: var(--hall);
 }
@@ -63,7 +61,7 @@ textarea {
     font-size: 0.9rem;
 }
 
-/* Printimisel näidatakse ainult kaarti */
+/* printimine */
 @media print {
     header,
     footer,

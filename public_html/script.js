@@ -3,7 +3,7 @@
 // script.js kood on kirjutatud Claude Code (AI assistent) abiga.
 
 // python fail mis kaardid salvestab
-const KAARTIDE_URL = "cgi-bin/kaardid.py";
+const KAARTIDE_URL = "cgi-bin/kaardid.php";
 
 // kõik kaardid mis meil on
 const STIILID = {

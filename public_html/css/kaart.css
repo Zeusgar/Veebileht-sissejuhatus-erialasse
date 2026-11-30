@@ -1,9 +1,4 @@
-/* Kutsekaardi kujundus. Kasutavad index.html ja olemasolevadKaardid.html */
-
-/* Kaart (põhi)
-   Kaardi taustaks on pilt Kaardid/taustad/ kaustast, tekst on pildi peal.
-   container-type võimaldab kasutada cqw ühikuid: 1cqw = 1% kaardi laiusest,
-   nii et tekst muutub koos kaardiga suuremaks või väiksemaks. */
+/* Kaart(põhi) */
 .kaart {
     container-type: inline-size;
     position: relative;
@@ -18,7 +13,7 @@
     color: #2b2b2b;
 }
 
-/* Rõhtne (laiem kui kõrgem) ja püstine kaart */
+/* lai ja kõrge kaart */
 .kaart.rohtne {
     aspect-ratio: 297 / 210;
 }
@@ -28,7 +23,7 @@
     max-width: 460px;
 }
 
-/* Tekstiala – asukoht kaardil määratakse iga stiili juures eraldi */
+/* tekst kaardi peal */
 .kaart-sisu {
     position: absolute;
     inset: 12%;
@@ -37,7 +32,6 @@
     justify-content: flex-start;
     align-items: center;
     overflow: hidden;
-    /* --skaala vähendab script.js, kui tekst kaardile ära ei mahu */
     font-size: calc(3.6cqw * var(--skaala, 1));
     line-height: 1.35;
 }
@@ -47,8 +41,7 @@
     overflow-wrap: anywhere;
 }
 
-/* Automaatsed veerised üleval ja all tõstavad teksti keskele.
-   Kui tekst ei mahu, lõigatakse see alt, mitte ülevalt. */
+/* tekst keskele */
 .kaart-sisu > :first-child {
     margin-top: auto;
 }
@@ -61,7 +54,6 @@
     font-size: calc(2.4cqw * var(--skaala, 1));
 }
 
-/* Nende kaartide pildid on teistest veidi teise kujuga */
 .kaart.stiil-design,
 .kaart.stiil-lilleline {
     aspect-ratio: 1400 / 841;
@@ -104,21 +96,21 @@
     font-style: italic;
 }
 
-/* Kaardi stiilid: tekstiala asukoht ja värv vastavalt taustapildile */
-/* Vana pärgament – jätame vasakule linnule ja alumistele ratsanikele ruumi */
+/* Kaardi stiilid */
+/* Vana pärgament */
 .stiil-design .kaart-sisu {
     inset: 6% 25% 8% 25%;
     font-family: Georgia, "Times New Roman", serif;
     color: #3b2a14;
 }
 
-/* Lillekaart – tekst lilla raami sisse */
+/* Lillekaart */
 .stiil-lilleline .kaart-sisu {
     inset: 19% 16% 22% 16%;
     color: #4a2050;
 }
 
-/* Jõulukaart – tumeroheline taust, hele tekst */
+/* Jõulukaart */
 .stiil-joulud .kaart-sisu {
     inset: 13% 14%;
     font-family: Georgia, "Times New Roman", serif;
@@ -131,13 +123,13 @@
     color: #1f3550;
 }
 
-/* Sünnipäev – lipukeste ja õhupallide vahele */
+/* Sünnipäev */
 .stiil-ohupallid .kaart-sisu {
     inset: 23% 12% 30% 12%;
     color: #1d3a6e;
 }
 
-/* Tume raam – tume taust, hele tekst */
+/* Tume raam */
 .stiil-raam .kaart-sisu {
     inset: 13% 14%;
     font-family: Georgia, "Times New Roman", serif;

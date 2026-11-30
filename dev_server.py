@@ -6,8 +6,7 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory="public_html", **kwargs)
 
-    # Arendamise ajal ei tohi brauser faile vahemällu jätta,
-    # muidu näeb pärast muudatusi vana script.js-i või CSS-i.
+    # et brauser ei kasutaks vanu faile
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         super().end_headers()

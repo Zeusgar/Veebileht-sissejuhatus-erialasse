@@ -1,18 +1,11 @@
-/*
- * Kutsekaartide loomine ja kuvamine.
- * Autorid: Uku Heinamaa, Richard Anmann, Tambet Mesikäpp
- * Kood on kirjutatud Claude Code (AI assistent) abiga.
- *
- * Faili kasutavad kaks lehte:
- *   index.html               – vormi andmetest kaardi loomine ja salvestamine
- *   olemasolevadKaardid.html – kõigi salvestatud kaartide näitamine
- * Kaardid salvestatakse serverisse Pythoni skriptiga cgi-bin/kaardid.py.
- */
+// Kaartide tegemise js fail
+// Autorid: Uku Heinamaa, Richard Anmann, Tambet Mesikäpp
+// Kood on kirjutatud Claude Code (AI assistent) abiga.
 
-// Serveri skripti aadress
+// python fail mis kaardid salvestab
 const KAARTIDE_URL = "cgi-bin/kaardid.py";
 
-// Kõik kaardi stiilid. Võti = taustapildi nimi kaustas Kaardid/taustad/
+// kõik kaardid mis meil on
 const STIILID = {
     design:    { nimi: "Vana pärgament", suund: "rohtne" },
     lilleline: { nimi: "Lillekaart",     suund: "rohtne" },
@@ -23,15 +16,13 @@ const STIILID = {
     raam2:     { nimi: "Lihtne raam",    suund: "poore" }
 };
 
-/* ---------- Abifunktsioonid ---------- */
-
-// Valib juhusliku stiili. Kui "valja" on antud, siis seda stiili ei valita.
+// valib suvalise kaardi
 function juhuslikStiil(valja) {
     const valikud = Object.keys(STIILID).filter(s => s !== valja);
     return valikud[Math.floor(Math.random() * valikud.length)];
 }
 
-// "2026-12-05T18:00" -> "laupäev, 5. detsember 2026 kell 18:00"
+// teeb aja ilusamaks
 function vormistaAeg(aeg) {
     const kp = new Date(aeg);
     if (isNaN(kp)) return aeg;
@@ -42,15 +33,14 @@ function vormistaAeg(aeg) {
     return `${paev} kell ${kell}`;
 }
 
-// "2026-12-01" -> "1. detsember 2026"
+// teeb kuupäeva ilusamaks
 function vormistaKuupaev(kuupaev) {
     const kp = new Date(kuupaev + "T00:00");
     if (isNaN(kp)) return kuupaev;
     return kp.toLocaleDateString("et-EE", { day: "numeric", month: "long", year: "numeric" });
 }
 
-// Loob uue elemendi ja paneb sinna teksti. textContent kaitseb selle eest,
-// et kasutaja sisestatud HTML-kood lehel käivituks.
+// teeb uue html elemendi
 function loo(silt, klass, tekst) {
     const el = document.createElement(silt);
     if (klass) el.className = klass;
@@ -58,9 +48,7 @@ function loo(silt, klass, tekst) {
     return el;
 }
 
-/* ---------- Kaardi joonistamine (kasutavad mõlemad lehed) ---------- */
-
-// Teeb kaardi andmetest valmis HTML-elemendi
+// teeb kaardi
 function looKaart(andmed) {
     const stiil = STIILID[andmed.stiil] ? andmed.stiil : "raam2";
 
@@ -79,7 +67,7 @@ function looKaart(andmed) {
     if (andmed.lisainfo) sisu.append(loo("p", "lisa", andmed.lisainfo));
     if (andmed.kaasa) sisu.append(loo("p", "lisa", "Võta kaasa: " + andmed.kaasa));
 
-    // Vastamise rida pannakse kokku ainult täidetud väljadest
+    // vastamise info
     if (andmed.vastamiseTahtaeg || andmed.vastamiseKoht) {
         let tekst = "Palun vasta";
         if (andmed.vastamiseTahtaeg) tekst += " hiljemalt " + vormistaKuupaev(andmed.vastamiseTahtaeg);
@@ -87,7 +75,7 @@ function looKaart(andmed) {
         sisu.append(loo("p", "vastamine", tekst));
     }
 
-    // Külaliste nimekiri – üks nimi rea kohta, tühjad read jäetakse välja
+    // külalised
     const kylalised = (andmed.kylalised || "").split("\n").map(n => n.trim()).filter(Boolean);
     if (kylalised.length) {
         sisu.append(loo("p", "kylalised", "Kutsutud: " + kylalised.join(", ")));
@@ -101,8 +89,7 @@ function looKaart(andmed) {
     return kaart;
 }
 
-// Kui tekst kaardile ära ei mahu, teeme seda samm-sammult väiksemaks.
-// Töötab ainult siis, kui kaart on juba lehel nähtav (muidu pole mõõtmeid).
+// teeb teksti väiksemaks kui see ei mahu
 function sobitaTekst(kaart) {
     const sisu = kaart.querySelector(".kaart-sisu");
     let skaala = 1;
@@ -113,9 +100,7 @@ function sobitaTekst(kaart) {
     }
 }
 
-/* ---------- Serveriga suhtlemine ---------- */
-
-// Saadab kaardi serverisse salvestamiseks. Tagastab salvestatud kaardi (koos id-ga).
+// salvestab kaardi
 async function salvestaKaart(andmed) {
     const vastus = await fetch(KAARTIDE_URL, {
         method: "POST",
@@ -129,14 +114,14 @@ async function salvestaKaart(andmed) {
     return tulemus;
 }
 
-// Küsib serverist kõik salvestatud kaardid
+// võtab kõik kaardid
 async function laeKaardid() {
     const vastus = await fetch(KAARTIDE_URL);
     if (!vastus.ok) throw new Error("Kaartide laadimine ebaõnnestus");
     return vastus.json();
 }
 
-/* ---------- index.html: kaardi loomine vormist ---------- */
+// pealehe vorm
 
 function kaivitaVorm() {
     const vorm = document.getElementById("kutseVorm");
@@ -144,10 +129,10 @@ function kaivitaVorm() {
     const kaardiKoht = document.getElementById("kaart");
     const markus = tulemus.querySelector(".markus");
 
-    // Viimati loodud kaart (vajalik „Proovi teist stiili“ nupu jaoks)
+    // viimane kaart
     let praeguneKaart = null;
 
-    // Kuvab kaardi lehel ja salvestab selle serverisse
+    // näitab kaarti ja salvestab
     async function naitaJaSalvesta(andmed) {
         const kaart = looKaart(andmed);
         tulemus.hidden = false;
@@ -165,28 +150,27 @@ function kaivitaVorm() {
     }
 
     vorm.addEventListener("submit", (syndmus) => {
-        // Brauser kontrollib "required" välju ise; kui need on täitmata,
-        // siis "submit" sündmust üldse ei tule.
+        // et leht uuesti ei laeks
         syndmus.preventDefault();
 
-        // Loeme kõik vormi väljad id järgi kokku üheks objektiks
+        // võtab vormist andmed
         const andmed = {};
         vorm.querySelectorAll("input, textarea").forEach(v => { andmed[v.id] = v.value.trim(); });
 
         const valitud = document.getElementById("stiil").value;
         andmed.stiil = valitud === "juhuslik" ? juhuslikStiil() : valitud;
 
-        // Iga „Loo kaart“ vajutus teeb uue kaardi
         praeguneKaart = null;
         naitaJaSalvesta(andmed);
     });
 
-    // Sama kaart, aga teise juhusliku stiiliga. Salvestatud kaart kirjutatakse üle.
+    // proovi teist stiili nupp
     document.getElementById("uusStiil").addEventListener("click", () => {
         if (!praeguneKaart) return;
         naitaJaSalvesta({ ...praeguneKaart, stiil: juhuslikStiil(praeguneKaart.stiil) });
     });
 
+    // prindi nupp
     document.getElementById("prindi").addEventListener("click", () => window.print());
 
     vorm.addEventListener("reset", () => {
@@ -195,7 +179,7 @@ function kaivitaVorm() {
     });
 }
 
-/* ---------- olemasolevadKaardid.html: kõigi kaartide näitamine ---------- */
+// olemasolevad kaardid leht
 
 async function kaivitaGalerii() {
     const galerii = document.getElementById("kaardiGalerii");
@@ -218,7 +202,7 @@ async function kaivitaGalerii() {
     }
 }
 
-/* ---------- Käivitamine: vaatame, millisel lehel oleme ---------- */
+// paneb tööle
 
 if (document.getElementById("kutseVorm")) kaivitaVorm();
 if (document.getElementById("kaardiGalerii")) kaivitaGalerii();

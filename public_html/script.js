@@ -1,6 +1,6 @@
 // Kaartide tegemise js fail
 // Autorid: Uku Heinamaa, Richard Anmann, Tambet Mesikäpp
-// Kood on kirjutatud Claude Code (AI assistent) abiga.
+// script.js kood on kirjutatud Claude Code (AI assistent) abiga.
 
 // python fail mis kaardid salvestab
 const KAARTIDE_URL = "cgi-bin/kaardid.py";

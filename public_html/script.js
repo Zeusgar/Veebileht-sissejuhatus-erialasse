@@ -92,15 +92,26 @@ function looKaart(andmed) {
 }
 
 // teeb teksti väiksemaks kui see ei mahu
+// teksti suurus sõltub kaardi laiusest
 function sobitaTekst(kaart) {
     const sisu = kaart.querySelector(".kaart-sisu");
+    const protsent = kaart.classList.contains("rohtne") ? 0.024 : 0.036;
+    const suurus = kaart.clientWidth * protsent;
     let skaala = 1;
-    sisu.style.setProperty("--skaala", skaala);
+    sisu.style.fontSize = suurus * skaala + "px";
     while (sisu.scrollHeight > sisu.clientHeight + 1 && skaala > 0.5) {
         skaala -= 0.05;
-        sisu.style.setProperty("--skaala", skaala);
+        sisu.style.fontSize = suurus * skaala + "px";
     }
 }
+
+// kui akna suurus muutub või prinditakse, arvutab teksti suuruse uuesti
+function sobitaKoik() {
+    document.querySelectorAll(".kaart").forEach(sobitaTekst);
+}
+window.addEventListener("resize", sobitaKoik);
+window.addEventListener("beforeprint", sobitaKoik);
+window.addEventListener("afterprint", sobitaKoik);
 
 // saadab päringu serverisse
 // kui fail ei vasta json-iga siis proovib järgmist faili

@@ -1,6 +1,5 @@
 /* Kaart(põhi) */
 .kaart {
-    container-type: inline-size;
     position: relative;
     width: 100%;
     margin: 0 auto;
@@ -32,7 +31,8 @@
     justify-content: flex-start;
     align-items: center;
     overflow: hidden;
-    font-size: calc(3.6cqw * var(--skaala, 1));
+    /* õige suuruse paneb script.js */
+    font-size: 14px;
     line-height: 1.35;
 }
 
@@ -48,10 +48,6 @@
 
 .kaart-sisu > :last-child {
     margin-bottom: auto;
-}
-
-.kaart.rohtne .kaart-sisu {
-    font-size: calc(2.4cqw * var(--skaala, 1));
 }
 
 .kaart.stiil-design,

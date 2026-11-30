@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="et">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="index_style.css">
+    <link rel="stylesheet" href="css/yldine.css?v=4">
+    <link rel="stylesheet" href="css/kaart.css?v=4">
+    <link rel="stylesheet" href="css/index.css?v=4">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ürituse kutse</title>
 </head>
@@ -79,7 +81,14 @@
                     <label for="stiil">Vali stiil</label>
                     <select id="stiil">
                         <option value="juhuslik">Juhuslik</option>
-                        <!-- siia on vaja erinevaid kaarte juurde meie poolt loodud voi kuskilt saadud-->
+                        <!-- value = faili nimi kaustas Kaardid/ (ilma .pdf-ita) -->
+                        <option value="design">Vana pärgament</option>
+                        <option value="lilleline">Lillekaart</option>
+                        <option value="joulud">Jõulukaart</option>
+                        <option value="kaared">Kaaremuster</option>
+                        <option value="ohupallid">Sünnipäev</option>
+                        <option value="raam">Tume raam</option>
+                        <option value="raam2">Lihtne raam</option>
                     </select>
                 </fieldset>
 
@@ -105,6 +114,6 @@
         <p>Uku Heinamaa, Richard Anmann, Tambet Mesikäpp</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>

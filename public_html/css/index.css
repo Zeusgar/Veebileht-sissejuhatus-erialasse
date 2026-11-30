@@ -1,0 +1,99 @@
+/* Ainult index.html (kutse loomise vorm) */
+
+.juhis {
+    color: var(--hall);
+}
+
+/* Vorm */
+fieldset {
+    background: var(--pind);
+    border: 1px solid var(--joon);
+    border-radius: 10px;
+    padding: 1rem 1.25rem 1.25rem;
+    margin: 0 0 1.25rem;
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 0.4rem;
+    color: var(--rohk);
+}
+
+label {
+    display: block;
+    margin: 0.8rem 0 0.3rem;
+    font-size: 0.95rem;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--joon);
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--rohk);
+    border-color: var(--rohk);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.kaks-veergu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Tulemus */
+.tulemus {
+    margin-top: 2.5rem;
+}
+
+.markus {
+    color: var(--hall);
+    font-size: 0.9rem;
+}
+
+/* Printimisel näidatakse ainult kaarti */
+@media print {
+    header,
+    footer,
+    #kutseVorm,
+    .juhis,
+    .tulemus h2,
+    .tulemus .nupud,
+    .markus {
+        display: none;
+    }
+
+    main {
+        margin: 0;
+        max-width: none;
+    }
+
+    .tulemus {
+        margin: 0;
+    }
+
+    .kaart {
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+/* Telefonis kasutamiseks */
+@media (max-width: 560px) {
+    .kaks-veergu {
+        grid-template-columns: 1fr;
+    }
+}

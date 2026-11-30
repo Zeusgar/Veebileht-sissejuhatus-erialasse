@@ -13,3 +13,5 @@ andmed/*.db
 .vscode/
 .DS_Store
 Thumbs.db
+# Salvestatud kutsekaardid (luuakse serveris)
+public_html/andmed/

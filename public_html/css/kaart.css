@@ -1,0 +1,151 @@
+/* Kutsekaardi kujundus. Kasutavad index.html ja olemasolevadKaardid.html */
+
+/* Kaart (põhi)
+   Kaardi taustaks on pilt Kaardid/taustad/ kaustast, tekst on pildi peal.
+   container-type võimaldab kasutada cqw ühikuid: 1cqw = 1% kaardi laiusest,
+   nii et tekst muutub koos kaardiga suuremaks või väiksemaks. */
+.kaart {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    background-size: cover;
+    background-position: center;
+    border-radius: 4px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    text-align: center;
+    color: #2b2b2b;
+}
+
+/* Rõhtne (laiem kui kõrgem) ja püstine kaart */
+.kaart.rohtne {
+    aspect-ratio: 297 / 210;
+}
+
+.kaart.poore {
+    aspect-ratio: 210 / 297;
+    max-width: 460px;
+}
+
+/* Tekstiala – asukoht kaardil määratakse iga stiili juures eraldi */
+.kaart-sisu {
+    position: absolute;
+    inset: 12%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden;
+    /* --skaala vähendab script.js, kui tekst kaardile ära ei mahu */
+    font-size: calc(3.6cqw * var(--skaala, 1));
+    line-height: 1.35;
+}
+
+.kaart-sisu p {
+    margin: 0.25em 0;
+    overflow-wrap: anywhere;
+}
+
+/* Automaatsed veerised üleval ja all tõstavad teksti keskele.
+   Kui tekst ei mahu, lõigatakse see alt, mitte ülevalt. */
+.kaart-sisu > :first-child {
+    margin-top: auto;
+}
+
+.kaart-sisu > :last-child {
+    margin-bottom: auto;
+}
+
+.kaart.rohtne .kaart-sisu {
+    font-size: calc(2.4cqw * var(--skaala, 1));
+}
+
+/* Nende kaartide pildid on teistest veidi teise kujuga */
+.kaart.stiil-design,
+.kaart.stiil-lilleline {
+    aspect-ratio: 1400 / 841;
+}
+
+.kaart.stiil-ohupallid {
+    aspect-ratio: 841 / 1400;
+}
+
+.sissejuhatus {
+    font-size: 1.15em;
+    font-style: italic;
+}
+
+.kutsume {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.75em;
+}
+
+.kaart-pealkiri {
+    font-size: 2em;
+    line-height: 1.15;
+    margin: 0.2em 0 0.4em;
+    overflow-wrap: anywhere;
+}
+
+.kaart-info {
+    font-weight: 600;
+}
+
+.lisa,
+.vastamine,
+.kylalised {
+    font-size: 0.8em;
+}
+
+.kaart-sisu .allkiri {
+    margin-top: 0.8em;
+    font-style: italic;
+}
+
+/* Kaardi stiilid: tekstiala asukoht ja värv vastavalt taustapildile */
+/* Vana pärgament – jätame vasakule linnule ja alumistele ratsanikele ruumi */
+.stiil-design .kaart-sisu {
+    inset: 6% 25% 8% 25%;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #3b2a14;
+}
+
+/* Lillekaart – tekst lilla raami sisse */
+.stiil-lilleline .kaart-sisu {
+    inset: 19% 16% 22% 16%;
+    color: #4a2050;
+}
+
+/* Jõulukaart – tumeroheline taust, hele tekst */
+.stiil-joulud .kaart-sisu {
+    inset: 13% 14%;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #f5efe0;
+}
+
+/* Kaaremuster */
+.stiil-kaared .kaart-sisu {
+    inset: 12% 14%;
+    color: #1f3550;
+}
+
+/* Sünnipäev – lipukeste ja õhupallide vahele */
+.stiil-ohupallid .kaart-sisu {
+    inset: 23% 12% 30% 12%;
+    color: #1d3a6e;
+}
+
+/* Tume raam – tume taust, hele tekst */
+.stiil-raam .kaart-sisu {
+    inset: 13% 14%;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #f2f2f2;
+}
+
+/* Lihtne raam */
+.stiil-raam2 .kaart-sisu {
+    inset: 13% 14%;
+    font-family: Georgia, "Times New Roman", serif;
+}

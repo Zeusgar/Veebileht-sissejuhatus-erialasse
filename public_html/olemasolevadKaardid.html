@@ -2,75 +2,36 @@
 <html lang="et">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/yldine.css?v=4">
+    <link rel="stylesheet" href="css/kaart.css?v=4">
+    <link rel="stylesheet" href="css/olemasolevad.css?v=4">
     <title>Valmis kaardid</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f3f3f3;
-            margin: 0;
-            color: #333333;
-        }
-
-        .pais {
-            background-color: white;
-            padding: 15px 25px;
-            border-bottom: 1px solid #dddddd;
-        }
-
-        .pealkiri {
-            font-size: 18px;
-            font-weight: bold;
-            color: #2c4c4e;
-        }
-
-        .lingid {
-            float: right;
-        }
-
-        .pais a {
-            text-decoration: none;
-            color: #2c4c4e;
-            margin-left: 20px;
-            font-size: 15px;
-        }
-
-        .pais a:hover {
-            text-decoration: underline;
-        }
-
-        .alapealkiri {
-            text-align: center;
-            margin-top: 25px;
-            margin-bottom: 20px;
-            font-size: 15px;
-            color: #555555;
-        }
-
-        .valge-kast {
-            background-color: white;
-            width: 80%;
-            height: 550px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-    </style>
 </head>
 <body>
 
-    <div class="pais">
-        <span class="pealkiri">Valmis kaardid</span>
-        
-        <span class="lingid">
-            <a href="index.html">Pealeht</a>
-            <a href="olemasolevadKaardid.html">Olemasolevad kaardid</a>
-            <a href="kaartideNäitus.html">Kaartide näitus</a>
-        </span>
-    </div>
+    <header>
+        <h1>Valmis kaardid</h1>
+        <nav>
+            <a href="index.html">Loo kutse</a>
+            <a href="olemasolevadKaardid.html" class="aktiivne">Olemasolevad kaardid</a>
+            <a href="kaartideNaitus.html">Kaartide näitus</a>
+        </nav>
+    </header>
 
-    <p class="alapealkiri">Kõik valmis kaardid</p>
+    <main>
+        <p class="alapealkiri" id="galeriiTeade">Kõik valmis kaardid</p>
 
-    <div class="valge-kast">
-    </div>
+        <!-- Siia lisab script.js serverist laetud kaardid -->
+        <div class="valge-kast kaardi-galerii" id="kaardiGalerii">
+        </div>
+    </main>
+
+    <footer>
+        <p>Uku Heinamaa, Richard Anmann, Tambet Mesikäpp</p>
+    </footer>
+
+    <script src="script.js?v=2"></script>
 
 </body>
 </html>

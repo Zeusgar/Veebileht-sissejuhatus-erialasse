@@ -1,0 +1,114 @@
+/* Ainult kaartideNaitus.html (kaartide galerii) */
+
+main {
+    max-width: 1400px;
+    width: 100%;
+    overflow: visible;
+}
+.g-juhis {
+    text-align: center;
+    margin: 0 0 1.25rem;
+    color: var(--hall);
+}
+/* Valge kast ümarate nurkadega (sama stiil mis avalehe vormikastidel) */
+.g-galerii {
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 0.5rem;
+    background: var(--pind);
+    border: 1px solid var(--joon);
+    border-radius: 10px;
+}
+.g-rida {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 40px 24px;
+    margin-bottom: 48px;
+}
+.g-kaart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.g-nimi {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--rohk);
+}
+.g-pdf {
+    border: 0;
+    display: block;
+    pointer-events: none;
+}
+.g-pdf.g-rohtne {
+    width: 420px;
+    height: 297px;
+}
+.g-pdf.g-poore {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 297px;
+    height: 420px;
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.g-okno {
+    position: relative;
+    width: 420px;
+    height: 297px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.2s;
+}
+/* Hiirega peale minnes vari tugevneb. (transform'i ei kasuta, sest see
+   rikuks suurendatud kaardi position: fixed paigutuse.) */
+.g-okno:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.g-tick {
+    display: none;
+}
+.g-ava {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    cursor: pointer;
+}
+.g-tick:checked ~ .g-ava {
+    position: fixed;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+}
+.g-tick:checked ~ .g-ava::after {
+    content: "✕";
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 2rem;
+}
+.g-tick:checked ~ .g-pdf {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    height: auto;
+    background: white;
+}
+.g-tick:checked ~ .g-pdf.g-rohtne {
+    width: min(90vw, 127vh);
+    aspect-ratio: 297 / 210;
+}
+.g-tick:checked ~ .g-pdf.g-poore {
+    width: min(90vh, 63vw);
+    aspect-ratio: 210 / 297;
+    transform: translate(-50%, -50%) rotate(90deg);
+}

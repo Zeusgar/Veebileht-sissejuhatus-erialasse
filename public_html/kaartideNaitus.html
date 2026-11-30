@@ -6,6 +6,23 @@
     <link rel="stylesheet" href="index_style.css">
     <title>Kaartide näitus</title>
     <style>
+        .tagasi-nupp {
+            display: inline-block;
+            margin: 15px 0 0 20px;
+            padding: 8px 16px;
+            background: #ffffff;
+            color: #000000;
+            border: 2px solid #000000;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 10;
+        }
+        .tagasi-nupp:hover {
+            background: #000000;
+            color: #ffffff;
+        }
+
         main {
             max-width: 1400px;
             width: 100%;
@@ -113,6 +130,8 @@
     <header>
         <h1>Kaartide näitus</h1>
     </header>
+
+    <a href="index.html" class="tagasi-nupp">← Pealehele</a>
 
     <main>
         <p class="g-juhis">Siin on kõik meie olemasolevad kaardid</p>

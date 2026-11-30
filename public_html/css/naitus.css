@@ -41,6 +41,8 @@ main {
     border: 0;
     display: block;
     pointer-events: none;
+    /* pilt täidab kasti ega veni */
+    object-fit: cover;
 }
 .g-pdf.g-rohtne {
     width: 420px;

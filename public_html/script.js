@@ -2,8 +2,10 @@
 // Autorid: Uku Heinamaa, Richard Anmann, Tambet Mesikäpp
 // script.js kood on kirjutatud Claude Code (AI assistent) abiga.
 
-// python fail mis kaardid salvestab
-const KAARTIDE_URL = "cgi-bin/kaardid.php";
+// failid mis kaardid salvestavad
+// kõigepealt proovib pythonit, kui see ei tööta siis php-d
+const SERVERI_FAILID = ["cgi-bin/kaardid.py", "cgi-bin/kaardid.php"];
+let toimivFail = null;
 
 // kõik kaardid mis meil on
 const STIILID = {
@@ -100,25 +102,39 @@ function sobitaTekst(kaart) {
     }
 }
 
+// saadab päringu serverisse
+// kui fail ei vasta json-iga siis proovib järgmist faili
+async function kysiServerilt(valikud) {
+    const failid = toimivFail ? [toimivFail] : SERVERI_FAILID;
+    for (const fail of failid) {
+        let vastus, tulemus;
+        try {
+            vastus = await fetch(fail, valikud);
+            tulemus = await vastus.json();
+        } catch (viga) {
+            continue;
+        }
+        toimivFail = fail;
+        if (!vastus.ok || tulemus.viga) {
+            throw new Error(tulemus.viga || "Serveri viga");
+        }
+        return tulemus;
+    }
+    throw new Error("Server ei vasta");
+}
+
 // salvestab kaardi
 async function salvestaKaart(andmed) {
-    const vastus = await fetch(KAARTIDE_URL, {
+    return kysiServerilt({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(andmed)
     });
-    const tulemus = await vastus.json();
-    if (!vastus.ok || tulemus.viga) {
-        throw new Error(tulemus.viga || "Salvestamine ebaõnnestus");
-    }
-    return tulemus;
 }
 
 // võtab kõik kaardid
 async function laeKaardid() {
-    const vastus = await fetch(KAARTIDE_URL);
-    if (!vastus.ok) throw new Error("Kaartide laadimine ebaõnnestus");
-    return vastus.json();
+    return kysiServerilt({ method: "GET" });
 }
 
 // pealehe vorm

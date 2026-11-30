@@ -1,12 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="et">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OlemasolevadKaardid</title>
+    <title>Valmis kaardid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+            margin: 0;
+            color: #333333;
+        }
+
+        .pais {
+            background-color: white;
+            padding: 15px 25px;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .pealkiri {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c4c4e;
+        }
+
+        .lingid {
+            float: right;
+        }
+
+        .pais a {
+            text-decoration: none;
+            color: #2c4c4e;
+            margin-left: 20px;
+            font-size: 15px;
+        }
+
+        .pais a:hover {
+            text-decoration: underline;
+        }
+
+        .alapealkiri {
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 20px;
+            font-size: 15px;
+            color: #555555;
+        }
+
+        .valge-kast {
+            background-color: white;
+            width: 80%;
+            height: 550px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+    </style>
 </head>
 <body>
-    <h1>Siin on olemasolevad kaardid</h1>
-    <p>Siit leiab olemasolevad kaardid, mis on ajapikku tehtud.</p>
+
+    <div class="pais">
+        <span class="pealkiri">Valmis kaardid</span>
+        
+        <span class="lingid">
+            <a href="index.html">Pealeht</a>
+            <a href="olemasolevadKaardid.html">Olemasolevad kaardid</a>
+            <a href="kaartideNäitus.html">Kaartide näitus</a>
+        </span>
+    </div>
+
+    <p class="alapealkiri">Kõik valmis kaardid</p>
+
+    <div class="valge-kast">
+    </div>
+
 </body>
 </html>

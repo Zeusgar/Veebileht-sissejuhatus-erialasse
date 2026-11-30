@@ -3,135 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="index_style.css">
+    <link rel="stylesheet" href="css/yldine.css?v=4">
+    <link rel="stylesheet" href="css/naitus.css?v=4">
     <title>Kaartide näitus</title>
-    <style>
-        .tagasi-nupp {
-            display: inline-block;
-            margin: 15px 0 0 20px;
-            padding: 8px 16px;
-            background: #ffffff;
-            color: #000000;
-            border: 2px solid #000000;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            z-index: 10;
-        }
-        .tagasi-nupp:hover {
-            background: #000000;
-            color: #ffffff;
-        }
-
-        main {
-            max-width: 1400px;
-            width: 100%;
-            overflow: visible;
-        }
-        .g-juhis {
-            text-align: center;
-            margin: 10px 0 20px;
-        }
-        .g-galerii {
-            width: 100%;
-            margin: 0 auto;
-            padding: 24px;
-            background: #ffffff;
-            box-sizing: border-box;
-        }
-        .g-rida {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: flex-end;
-            gap: 40px 24px;
-            margin-bottom: 48px;
-        }
-        .g-kaart {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .g-nimi {
-            margin-bottom: 12px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-align: center;
-        }
-        .g-pdf {
-            border: 0;
-            display: block;
-            pointer-events: none;
-        }
-        .g-pdf.g-rohtne {
-            width: 420px;
-            height: 297px;
-        }
-        .g-pdf.g-poore {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 297px;
-            height: 420px;
-            transform: translate(-50%, -50%) rotate(90deg);
-        }
-
-        .g-okno {
-            position: relative;
-            width: 420px;
-            height: 297px;
-        }
-        .g-tick {
-            display: none;
-        }
-        .g-ava {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 2;
-            cursor: pointer;
-        }
-        .g-tick:checked ~ .g-ava {
-            position: fixed;
-            background: rgba(0,0,0,0.85);
-            z-index: 1000;
-        }
-        .g-tick:checked ~ .g-ava::after {
-            content: "✕";
-            position: absolute;
-            top: 15px;
-            right: 25px;
-            color: white;
-            font-size: 2rem;
-        }
-        .g-tick:checked ~ .g-pdf {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1001;
-            height: auto;
-            background: white;
-        }
-        .g-tick:checked ~ .g-pdf.g-rohtne {
-            width: min(90vw, 127vh);
-            aspect-ratio: 297 / 210;
-        }
-        .g-tick:checked ~ .g-pdf.g-poore {
-            width: min(90vh, 63vw);
-            aspect-ratio: 210 / 297;
-            transform: translate(-50%, -50%) rotate(90deg);
-        }
-    </style>
 </head>
 <body>
     <header>
         <h1>Kaartide näitus</h1>
+        <nav>
+            <a href="index.html">Loo kutse</a>
+            <a href="olemasolevadKaardid.html">Olemasolevad kaardid</a>
+            <a href="kaartideNaitus.html" class="aktiivne">Kaartide näitus</a>
+        </nav>
     </header>
-
-    <a href="index.html" class="tagasi-nupp">← Pealehele</a>
 
     <main>
         <p class="g-juhis">Siin on kõik meie olemasolevad kaardid</p>
@@ -205,5 +89,9 @@
 
         </div>
     </main>
+
+    <footer>
+        <p>Uku Heinamaa, Richard Anmann, Tambet Mesikäpp</p>
+    </footer>
 </body>
 </html>
